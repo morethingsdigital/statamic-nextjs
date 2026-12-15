@@ -2,7 +2,6 @@
 
 namespace Morethingsdigital\StatamicNextjs;
 
-use Illuminate\Support\Facades\Blade;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByAssetDeleted;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByAssetSaved;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByEntryCreated;
@@ -27,7 +26,6 @@ class ServiceProvider extends AddonServiceProvider
     protected $vite = [
         'input' => [
             'resources/js/addon.js',
-            'resources/css/addon.css'
         ],
         'publicDirectory' => 'resources/dist',
     ];
@@ -35,8 +33,6 @@ class ServiceProvider extends AddonServiceProvider
     protected $routes = [
         'cp' => __DIR__ . '/../routes/cp.php'
     ];
-
-    protected $viewNamespace = 'nextjs';
 
     protected $listen = [
         // EntryCreated::class => [
@@ -67,7 +63,6 @@ class ServiceProvider extends AddonServiceProvider
         $this->registerAddonConfig();
         $this->bootPermissions();
         $this->bootNavigation();
-        $this->registerBladeComponents();
         $this->bootCommands();
     }
 
@@ -109,10 +104,6 @@ class ServiceProvider extends AddonServiceProvider
         return $this;
     }
 
-    protected function registerBladeComponents()
-    {
-        Blade::componentNamespace('Morethingsdigital\\StatamicNextjs\\View\\Components', 'nextjs');
-    }
 
     protected function registerAddonConfig()
     {
