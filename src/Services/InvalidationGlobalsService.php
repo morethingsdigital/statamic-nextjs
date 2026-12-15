@@ -41,7 +41,7 @@ class InvalidationGlobalsService
 
                 return $tags;
             })->flatten();
-            +$tagsToRevalidate->each(function ($tag) use ($selectedSite) {
+            $tagsToRevalidate->each(function ($tag) use ($selectedSite) {
                 $this->invalidationService->tag(selectedSite: $selectedSite, tag: $tag);
             });
 
