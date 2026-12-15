@@ -8,14 +8,14 @@ use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByAssetSaved;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByEntryCreated;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByEntryDeleted;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByEntrySaved;
-use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByGlobalSetSaved;
+use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByGlobalVariablesSaved;
 use Morethingsdigital\StatamicNextjs\Listeners\RevalidationTagByNavTreeSaved;
 use Statamic\Events\AssetDeleted;
 use Statamic\Events\AssetSaved;
 use Statamic\Events\EntryCreated;
 use Statamic\Events\EntryDeleted;
 use Statamic\Events\EntrySaved;
-use Statamic\Events\GlobalSetSaved;
+use Statamic\Events\GlobalVariablesSaved;
 use Statamic\Events\NavTreeSaved;
 use Statamic\Facades\File;
 use Statamic\Facades\CP\Nav;
@@ -48,8 +48,8 @@ class ServiceProvider extends AddonServiceProvider
         // EntryDeleted::class => [
         //     RevalidationTagByEntryDeleted::class
         // ],
-        // GlobalSetSaved::class => [
-        //     RevalidationTagByGlobalSetSaved::class
+        // GlobalVariablesSaved::class => [
+        //     RevalidationTagByGlobalVariablesSaved::class
         // ],
         // NavTreeSaved::class => [
         //     RevalidationTagByNavTreeSaved::class

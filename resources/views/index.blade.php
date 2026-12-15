@@ -23,7 +23,7 @@
                                     @csrf
                                     <input type="hidden" name="type" value="collections">
                                     <input type="hidden" name="handle" value="{{ $collection->handle }}">
-                                    <button type="submit" class="btn btn-flat">Invalidate</a>
+                                    <button type="submit" class="btn">Invalidate</button>
                                 </form>
                             </div>
                         </div>
@@ -46,7 +46,7 @@
                                     action="{{ route('statamic.cp.nextjs.invalidate') }}">
                                     @csrf
                                     <input type="hidden" name="type" value="navigation">
-                                    <button type="submit" class="btn btn-flat">Invalidate</a>
+                                    <button type="submit" class="btn">Invalidate</button>
                                 </form>
                             </div>
                         </div>
@@ -67,7 +67,7 @@
                                     action="{{ route('statamic.cp.nextjs.invalidate') }}">
                                     @csrf
                                     <input type="hidden" name="type" value="globals">
-                                    <button type="submit" class="btn btn-flat">Invalidate</a>
+                                    <button type="submit" class="btn">Invalidate</button>
                                 </form>
                             </div>
                         </div>
@@ -84,18 +84,19 @@
                         <div
                             class="sn-grid sn-grid-cols-12 sn-gap-4 sn-bg-white sn-px-4 sn-py-2 sn-items-center border-b sn-border-slate-300 last:sn-border-none">
                             <div class="sn-col-span-full md:sn-col-span-9">{{ $taxonomy->title() }}</div>
-                            <di <form class="sn-w-full sn-h-auto sn-flex sn-justify-end" method="post"
-                                action="{{ route('statamic.cp.nextjs.invalidate') }}">
-                                @csrf
-                                <input type="hidden" name="type" value="taxonomies">
-                                <input type="hidden" name="handle" value="{{ $taxonomy->handle }}">
-                                <button type="submit" class="btn btn-flat">Invalidate</a>
-                                    </form>
+                            <div class="sn-col-span-full md:sn-col-span-3">
+                                <form class="sn-w-full sn-h-auto sn-flex sn-justify-end" method="post"
+                                    action="{{ route('statamic.cp.nextjs.invalidate') }}">
+                                    @csrf
+                                    <input type="hidden" name="type" value="taxonomies">
+                                    <input type="hidden" name="handle" value="{{ $taxonomy->handle() }}">
+                                    <button type="submit" class="btn">Invalidate</button>
+                                </form>
+                            </div>
                         </div>
+                    @endforeach
                 </div>
-        @endforeach
-        </div>
-        </div>
+            </div>
         @endif
     </main>
 
