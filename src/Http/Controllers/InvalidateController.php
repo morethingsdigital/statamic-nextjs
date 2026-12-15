@@ -13,7 +13,6 @@ use Nette\NotImplementedException;
 use Statamic\Facades\GlobalSet;
 use Statamic\Facades\Nav;
 use Statamic\Facades\Collection;
-use Statamic\Facades\CP\Toast;
 use Statamic\Facades\User;
 use Statamic\Http\Controllers\CP\CpController;
 use Statamic\Sites\Site;
@@ -51,7 +50,7 @@ class InvalidateController extends CpController
                 break;
         }
 
-        return redirect()->route('statamic.cp.nextjs.index');
+        return back();
     }
 
     private function invalidateCollection(Site $selectedSite, string $handle)
@@ -70,9 +69,9 @@ class InvalidateController extends CpController
                 $this->invalidationEntryService->invalidate(entry: $entry, showToast: false);
             });
 
-            Toast::info("Next.js Cache invalidated for {$collection->title} ({$selectedSite->name()})");
+            session()->flash('success', "Next.js Cache invalidated for {$collection->title} ({$selectedSite->name()})");
         } catch (Exception $exception) {
-            Toast::error("Next.js Cache invalidation failed for {$collection->title} ({$selectedSite->name()})");
+            session()->flash('error', "Next.js Cache invalidation failed for {$collection->title} ({$selectedSite->name()})");
         }
     }
 
@@ -85,9 +84,9 @@ class InvalidateController extends CpController
                 $this->invalidationGlobalsService->invalidate(selectedSite: $selectedSite, globals: $globals, showToast: false);
             });
 
-            Toast::info("Next.js Cache invalidated for Globals ({$selectedSite->name()})");
+            session()->flash('success', "Next.js Cache invalidated for Globals ({$selectedSite->name()})");
         } catch (Exception $exception) {
-            Toast::error("Next.js Cache invalidation failed for Globals ({$selectedSite->name()})");
+            session()->flash('error', "Next.js Cache invalidation failed for Globals ({$selectedSite->name()})");
         }
     }
 
@@ -104,9 +103,9 @@ class InvalidateController extends CpController
                 $this->invalidationNavigationService->invalidate(tree: $navTree, showToast: false);
             });
 
-            Toast::info("Next.js Cache invalidated for Navigation ({$selectedSite->name()})");
+            session()->flash('success', "Next.js Cache invalidated for Navigation ({$selectedSite->name()})");
         } catch (Exception $exception) {
-            Toast::error("Next.js Cache invalidation failed for Navigation ({$selectedSite->name()})");
+            session()->flash('error', "Next.js Cache invalidation failed for Navigation ({$selectedSite->name()})");
         }
     }
 
